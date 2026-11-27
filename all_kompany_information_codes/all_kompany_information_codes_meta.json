@@ -1,0 +1,441 @@
+{
+  "total_companies": 4836,
+  "remaining_hangul_names": 0,
+  "remaining_hangul_sectors": 0,
+  "columns_dictionary": {
+    "date": "Trading Date (YYYY-MM-DD)",
+    "code": "6-digit KRX Stock Ticker Code",
+    "name": "Original Korean Company Name",
+    "market": "Market Division (KOSPI / KOSDAQ / KONEX)",
+    "sector": "Industry Sector Classification",
+    "close": "Closing Price (KRW)",
+    "open": "Opening Price (KRW)",
+    "high": "Intraday High Price (KRW)",
+    "low": "Intraday Low Price (KRW)",
+    "volume": "Daily Trading Volume (Shares)",
+    "trading_value": "Daily Trading Value (KRW)",
+    "mktcap": "Market Capitalization (KRW)",
+    "shares": "Total Listed Shares",
+    "per": "Price-to-Earnings Ratio (PER)",
+    "pbr": "Price-to-Book Ratio (PBR)",
+    "eps": "Earnings Per Share (EPS, KRW)",
+    "bps": "Book Value Per Share (BPS, KRW)",
+    "dividend_yield": "Dividend Yield (%)",
+    "foreign_ownership": "Foreign Ownership Ratio (%)",
+    "financials_json": "Quarterly/Annual Financial Statement Snapshot (JSON)"
+  },
+  "markets": [
+    {
+      "market": "KOSPI",
+      "market_en": "KOSPI",
+      "company_count": 4836
+    }
+  ],
+  "sectors": [
+    {
+      "sector": NaN,
+      "sector_en": "",
+      "company_count": 1897
+    },
+    {
+      "sector": "제약",
+      "sector_en": "pharmaceutical",
+      "company_count": 183
+    },
+    {
+      "sector": "창업투자",
+      "sector_en": "Startup investment",
+      "company_count": 171
+    },
+    {
+      "sector": "반도체와반도체장비",
+      "sector_en": "Semiconductors and semiconductor equipment",
+      "company_count": 167
+    },
+    {
+      "sector": "자동차부품",
+      "sector_en": "car parts",
+      "company_count": 154
+    },
+    {
+      "sector": "화학",
+      "sector_en": "chemistry",
+      "company_count": 123
+    },
+    {
+      "sector": "전자장비와기기",
+      "sector_en": "Electronic equipment and devices",
+      "company_count": 112
+    },
+    {
+      "sector": "기계",
+      "sector_en": "machine",
+      "company_count": 110
+    },
+    {
+      "sector": "IT서비스",
+      "sector_en": "IT service",
+      "company_count": 107
+    },
+    {
+      "sector": "식품",
+      "sector_en": "food",
+      "company_count": 92
+    },
+    {
+      "sector": "건강관리장비와용품",
+      "sector_en": "Health care equipment and supplies",
+      "company_count": 89
+    },
+    {
+      "sector": "섬유,의류,신발,호화품",
+      "sector_en": "Textiles, clothing, shoes, luxury goods",
+      "company_count": 88
+    },
+    {
+      "sector": "건설",
+      "sector_en": "construction",
+      "company_count": 83
+    },
+    {
+      "sector": "디스플레이장비및부품",
+      "sector_en": "Display equipment and parts",
+      "company_count": 79
+    },
+    {
+      "sector": "소프트웨어",
+      "sector_en": "software",
+      "company_count": 79
+    },
+    {
+      "sector": "전기제품",
+      "sector_en": "electrical appliances",
+      "company_count": 72
+    },
+    {
+      "sector": "핸드셋",
+      "sector_en": "handset",
+      "company_count": 67
+    },
+    {
+      "sector": "화장품",
+      "sector_en": "cosmetics",
+      "company_count": 64
+    },
+    {
+      "sector": "생물공학",
+      "sector_en": "biotechnology",
+      "company_count": 62
+    },
+    {
+      "sector": "방송과엔터테인먼트",
+      "sector_en": "Broadcasting and Entertainment",
+      "company_count": 60
+    },
+    {
+      "sector": "철강",
+      "sector_en": "steel",
+      "company_count": 57
+    },
+    {
+      "sector": "통신장비",
+      "sector_en": "communication equipment",
+      "company_count": 52
+    },
+    {
+      "sector": "건축자재",
+      "sector_en": "building materials",
+      "company_count": 44
+    },
+    {
+      "sector": "비철금속",
+      "sector_en": "non-ferrous metals",
+      "company_count": 42
+    },
+    {
+      "sector": "생명과학도구및서비스",
+      "sector_en": "Life science tools and services",
+      "company_count": 39
+    },
+    {
+      "sector": "증권",
+      "sector_en": "securities",
+      "company_count": 39
+    },
+    {
+      "sector": "게임엔터테인먼트",
+      "sector_en": "game entertainment",
+      "company_count": 35
+    },
+    {
+      "sector": "복합기업",
+      "sector_en": "conglomerate",
+      "company_count": 33
+    },
+    {
+      "sector": "전기장비",
+      "sector_en": "electrical equipment",
+      "company_count": 32
+    },
+    {
+      "sector": "포장재",
+      "sector_en": "packaging material",
+      "company_count": 32
+    },
+    {
+      "sector": "우주항공과국방",
+      "sector_en": "Aerospace and Defense",
+      "company_count": 31
+    },
+    {
+      "sector": "상업서비스와공급품",
+      "sector_en": "Commercial services and supplies",
+      "company_count": 28
+    },
+    {
+      "sector": "에너지장비및서비스",
+      "sector_en": "Energy equipment and services",
+      "company_count": 26
+    },
+    {
+      "sector": "조선",
+      "sector_en": "Joseon",
+      "company_count": 26
+    },
+    {
+      "sector": "컴퓨터와주변기기",
+      "sector_en": "Computers and peripherals",
+      "company_count": 23
+    },
+    {
+      "sector": "교육서비스",
+      "sector_en": "Education service",
+      "company_count": 23
+    },
+    {
+      "sector": "가정용기기와용품",
+      "sector_en": "Household appliances and supplies",
+      "company_count": 22
+    },
+    {
+      "sector": "광고",
+      "sector_en": "advertising",
+      "company_count": 19
+    },
+    {
+      "sector": "석유와가스",
+      "sector_en": "oil and gas",
+      "company_count": 19
+    },
+    {
+      "sector": "호텔,레스토랑,레저",
+      "sector_en": "Hotel, restaurant, leisure",
+      "company_count": 18
+    },
+    {
+      "sector": "전자제품",
+      "sector_en": "electronics",
+      "company_count": 18
+    },
+    {
+      "sector": "백화점과일반상점",
+      "sector_en": "Department stores and general stores",
+      "company_count": 17
+    },
+    {
+      "sector": "양방향미디어와서비스",
+      "sector_en": "Interactive media and services",
+      "company_count": 16
+    },
+    {
+      "sector": "음료",
+      "sector_en": "drink",
+      "company_count": 15
+    },
+    {
+      "sector": "자동차",
+      "sector_en": "car",
+      "company_count": 15
+    },
+    {
+      "sector": "종이와목재",
+      "sector_en": "paper and wood",
+      "company_count": 15
+    },
+    {
+      "sector": "건축제품",
+      "sector_en": "building products",
+      "company_count": 15
+    },
+    {
+      "sector": "건강관리기술",
+      "sector_en": "health care technology",
+      "company_count": 14
+    },
+    {
+      "sector": "판매업체",
+      "sector_en": "vendor",
+      "company_count": 13
+    },
+    {
+      "sector": "손해보험",
+      "sector_en": "non-life insurance",
+      "company_count": 12
+    },
+    {
+      "sector": "가스유틸리티",
+      "sector_en": "gas utility",
+      "company_count": 12
+    },
+    {
+      "sector": "은행",
+      "sector_en": "bank",
+      "company_count": 12
+    },
+    {
+      "sector": "항공화물운송과물류",
+      "sector_en": "Air cargo transportation and logistics",
+      "company_count": 12
+    },
+    {
+      "sector": "가구",
+      "sector_en": "furniture",
+      "company_count": 12
+    },
+    {
+      "sector": "레저용장비와제품",
+      "sector_en": "Leisure equipment and products",
+      "company_count": 11
+    },
+    {
+      "sector": "건강관리업체및서비스",
+      "sector_en": "Health care companies and services",
+      "company_count": 11
+    },
+    {
+      "sector": "해운사",
+      "sector_en": "shipping company",
+      "company_count": 10
+    },
+    {
+      "sector": "인터넷과카탈로그소매",
+      "sector_en": "Internet and catalog retail",
+      "company_count": 10
+    },
+    {
+      "sector": "항공사",
+      "sector_en": "airline",
+      "company_count": 10
+    },
+    {
+      "sector": "가정용품",
+      "sector_en": "household items",
+      "company_count": 8
+    },
+    {
+      "sector": "식품과기본식료품소매",
+      "sector_en": "Food and basic grocery retail",
+      "company_count": 8
+    },
+    {
+      "sector": "출판",
+      "sector_en": "publishing",
+      "company_count": 7
+    },
+    {
+      "sector": "운송인프라",
+      "sector_en": "Transportation infrastructure",
+      "company_count": 7
+    },
+    {
+      "sector": "도로와철도운송",
+      "sector_en": "Road and rail transport",
+      "company_count": 7
+    },
+    {
+      "sector": "전문소매",
+      "sector_en": "specialty retail",
+      "company_count": 6
+    },
+    {
+      "sector": "무역회사와판매업체",
+      "sector_en": "Trading companies and sales companies",
+      "company_count": 6
+    },
+    {
+      "sector": "기타금융",
+      "sector_en": "Other finance",
+      "company_count": 5
+    },
+    {
+      "sector": "전기유틸리티",
+      "sector_en": "electric utility",
+      "company_count": 5
+    },
+    {
+      "sector": "부동산",
+      "sector_en": "real estate",
+      "company_count": 5
+    },
+    {
+      "sector": "디스플레이패널",
+      "sector_en": "display panel",
+      "company_count": 4
+    },
+    {
+      "sector": "생명보험",
+      "sector_en": "life insurance",
+      "company_count": 4
+    },
+    {
+      "sector": "다각화된통신서비스",
+      "sector_en": "Diversified communication services",
+      "company_count": 3
+    },
+    {
+      "sector": "무선통신서비스",
+      "sector_en": "wireless communication service",
+      "company_count": 3
+    },
+    {
+      "sector": "동일업종 PER",
+      "sector_en": "Same industry PER",
+      "company_count": 2
+    },
+    {
+      "sector": "기타",
+      "sector_en": "guitar",
+      "company_count": 1
+    },
+    {
+      "sector": "사무용전자제품",
+      "sector_en": "Office electronic products",
+      "company_count": 1
+    },
+    {
+      "sector": "복합유틸리티",
+      "sector_en": "Complex utility",
+      "company_count": 1
+    },
+    {
+      "sector": "다각화된소비자서비스",
+      "sector_en": "Diversified consumer services",
+      "company_count": 1
+    },
+    {
+      "sector": "담배",
+      "sector_en": "cigarette",
+      "company_count": 1
+    },
+    {
+      "sector": "문구류",
+      "sector_en": "stationery",
+      "company_count": 1
+    },
+    {
+      "sector": "카드",
+      "sector_en": "card",
+      "company_count": 1
+    }
+  ]
+}
