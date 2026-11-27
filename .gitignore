@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb~
+
+# Data (large files - not tracked)
+data/processed/
+data/raw/
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# Defect logs ARE tracked (small)
+# data/defects/  <- KEEP THIS
+
+# Environment
+.env
+.venv
+venv/
+env/
+conda-env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Output charts (regeneratable)
+slides/charts/*.png
+slides/charts/*.html
+slides/*.pdf
+slides/*.pptx
+
+# Weekly uploads (tracked but gitignored in subdirs)
+weekly_uploads/week1/code_snapshot/
+weekly_uploads/week2/code_snapshot/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# MkDocs (if used for GitHub Pages)
+site/
+.mkdocs.yml

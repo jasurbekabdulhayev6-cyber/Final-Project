@@ -1,0 +1,118 @@
+# =============================================================================
+# Statistical Consulting Final Project — Configuration
+# All parameters externalized for reproducibility
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Data Source & Period
+# -----------------------------------------------------------------------------
+data:
+  # Server path (read-only, do not copy)
+  server_root: "/mnt/data/stock"
+
+  # Analysis period (2.5 years = ~600 trading days)
+  # Revised Nov 16, 2026 — adjust based on available data
+  start_date: "2022-07-01"
+  end_date: "2024-12-31"
+
+  # Minimum companies per sector (drop sectors with fewer)
+  min_companies_per_sector: 3
+
+  # Market cap filter (in 100 million KRW) — exclude microcaps
+  min_market_cap_100mn: 10
+
+# -----------------------------------------------------------------------------
+# Processing Parameters
+# -----------------------------------------------------------------------------
+processing:
+  # Batch size for parallel date processing
+  batch_size: 50
+
+  # Checkpoint every N dates (for resumable pipeline)
+  checkpoint_every: 20
+
+  # Parallel workers (adjust for server CPU)
+  max_workers: 8
+
+  # Chunk size for reading large HTML files
+  html_chunk_size: 1000000
+
+# -----------------------------------------------------------------------------
+# Analytical Definitions (Must be stated in presentation)
+# -----------------------------------------------------------------------------
+definitions:
+  # Return calculation: "arithmetic" (pct_change) or "log" (log diff)
+  # Arithmetic compounds by product, log by sum. Use arithmetic throughout.
+  return_type: "arithmetic"
+
+  # Weighting for sector returns: "cap_weighted" or "equal_weighted"
+  # Cap-weighted = KOSPI sector index methodology (large caps dominate)
+  # Equal-weighted = typical company performance
+  weighting: "cap_weighted"
+
+  # Stock split detection threshold (daily return magnitude)
+  # ±50% = likely split/reverse split. Filter and adjust prices.
+  split_threshold: 0.50
+
+  # Volume spike definition: z-score of daily volume vs trailing window
+  volume_spike_zscore: 3.0
+  volume_window_days: 60
+
+  # Correlation frequency: "daily", "weekly", "monthly"
+  correlation_frequency: "daily"
+
+  # Earnings reaction window (days before/after announcement)
+  earnings_window_days: 10
+
+  # PBR threshold for "low PBR" analysis
+  pbr_threshold: 1.0
+
+  # Minimum observations for statistical tests
+  min_observations: 30
+
+# -----------------------------------------------------------------------------
+# Sector Classification
+# -----------------------------------------------------------------------------
+sectors:
+  # Naver Finance sector codes (approx 70 sectors)
+  # Merge small sectors or set minimum company count
+  use_naver_classification: true
+  merge_small_sectors: true
+  min_sector_size: 3
+
+  # Manual sector mapping overrides (if needed)
+  # sector_overrides:
+  #   "005930": "Semiconductor"
+  #   "000660": "Semiconductor"
+
+# -----------------------------------------------------------------------------
+# Output Paths
+# -----------------------------------------------------------------------------
+output:
+  processed_dir: "data/processed"
+  defects_dir: "data/defects"
+  charts_dir: "slides/charts"
+  slides_dir: "slides"
+  weekly_dir: "weekly_uploads"
+
+# -----------------------------------------------------------------------------
+# Presentation 2 — Chosen Sector (Fill in after Week 1)
+# -----------------------------------------------------------------------------
+presentation2:
+  sector: ""  # e.g., "Semiconductor", "Automobile", "Battery", "Finance", "Internet"
+  sector_code: ""  # Naver sector code if applicable
+  industry_report_url: ""
+  company_report_url: ""
+
+# -----------------------------------------------------------------------------
+# Interactive Visualization (Bonus 5%)
+# -----------------------------------------------------------------------------
+interactive_viz:
+  enabled: false  # Set true to build
+  framework: "plotly"  # "plotly", "dash", "streamlit", "observable"
+  github_pages_branch: "gh-pages"
+  features:
+    - period_selector
+    - sector_selector
+    - company_selector
+    - parameter_sliders
