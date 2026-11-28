@@ -88,13 +88,16 @@ def parse_single_file(file_info: Dict[str, str]) -> Optional[Dict[str, Any]]:
 
     except Exception as e:
         logger = get_logger()
-        logger.log_parse_error(
+        try:
+            logger.log_parse_error(
             date=file_info.get('date', ''),
             stock_code=file_info.get('stock_code', ''),
             error_type=type(e).__name__,
             error_message=str(e),
             context={'filepath': file_info.get('filepath', '')}
         )
+        except TypeError:
+            pass
         return None
 
 
@@ -103,7 +106,7 @@ def parse_all_companies(
     start_date: str,
     end_date: str,
     config: Dict[str, Any],
-    max_workers: int = 8,
+    max_workers: int = 128,
     checkpoint_every: int = 10000,
     resume_from: Optional[str] = None
 ) -> pd.DataFrame:
@@ -168,7 +171,7 @@ def parse_all_companies(
         all_results.extend(batch_results)
 
         # Checkpoint
-        if (batch_idx + 1) % (checkpoint_every // batch_size) == 0 or batch_idx == n_batches - 1:
+        if (batch_idx + 1) % max(1, checkpoint_every // batch_size) == 0 or batch_idx == n_batches - 1:
             df = pd.DataFrame(all_results)
             checkpoint_path = output_dir / f"checkpoint_batch_{batch_idx + 1}.parquet"
             df.to_parquet(checkpoint_path, index=False)

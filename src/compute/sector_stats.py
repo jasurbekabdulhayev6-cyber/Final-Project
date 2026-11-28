@@ -36,7 +36,8 @@ def compute_sector_dispersion(
     if frequency != "daily":
         # Pivot to wide format for resampling
         wide = df.pivot(index='date', columns='sector', values='sector_return')
-        wide = wide.resample(frequency[0].upper()).apply(lambda x: (1 + x).prod() - 1)
+        freq_code = 'ME' if frequency[0].upper() == 'M' else frequency[0].upper()
+        wide = wide.resample(freq_code).apply(lambda x: (1 + x).prod() - 1)
         # Stack back
         df = wide.stack().reset_index()
         df.columns = ['date', 'sector', 'sector_return']
@@ -175,7 +176,8 @@ def compute_sector_correlation(
 
     # Resample if needed
     if frequency != "daily":
-        wide = wide.resample(frequency[0].upper()).apply(lambda x: (1 + x).prod() - 1)
+        freq_code = 'ME' if frequency[0].upper() == 'M' else frequency[0].upper()
+        wide = wide.resample(freq_code).apply(lambda x: (1 + x).prod() - 1)
 
     # Compute correlation
     corr_matrix = wide.corr()
@@ -210,7 +212,8 @@ def compute_rolling_sector_correlation(
     wide.index = pd.to_datetime(wide.index)
 
     if frequency != "daily":
-        wide = wide.resample(frequency[0].upper()).apply(lambda x: (1 + x).prod() - 1)
+        freq_code = 'ME' if frequency[0].upper() == 'M' else frequency[0].upper()
+        wide = wide.resample(freq_code).apply(lambda x: (1 + x).prod() - 1)
 
     sectors = wide.columns.tolist()
     results = []
@@ -263,7 +266,10 @@ def correlation_on_extreme_days(
     wide.index = pd.to_datetime(wide.index)
 
     # Merge with market return
-    market = market_return.copy()
+    if market_return is None:
+        market = sector_returns.groupby('date', as_index=False)['sector_return'].mean().rename(columns={'sector_return': 'market_return'})
+    else:
+        market = market_return.copy()
     market['date'] = pd.to_datetime(market['date'])
     wide = wide.join(market.set_index('date')['market_return'], how='inner')
 

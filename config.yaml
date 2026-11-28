@@ -12,11 +12,11 @@ data:
 
   # Analysis period (2.5 years = ~600 trading days)
   # Revised Nov 16, 2026 — adjust based on available data
-  start_date: "2022-07-01"
-  end_date: "2024-12-31"
+  start_date: "2024-03-27"
+  end_date: "2026-09-02"
 
   # Minimum companies per sector (drop sectors with fewer)
-  min_companies_per_sector: 3
+  min_companies_per_sector: 5
 
   # Market cap filter (in 100 million KRW) — exclude microcaps
   min_market_cap_100mn: 10

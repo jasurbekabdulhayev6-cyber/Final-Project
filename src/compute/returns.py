@@ -95,16 +95,25 @@ def compute_sector_returns(
         sector_daily = (
             daily_returns.groupby(['date', 'sector_used'])
             .apply(lambda g: (g['daily_return'] * g['weight']).sum() / g['weight'].sum())
-            .reset_index(name='sector_return')
+            .reset_index()
         )
     else:
         sector_daily = (
             daily_returns.groupby(['date', 'sector_used'])['daily_return']
             .mean()
-            .reset_index(name='sector_return')
+            .reset_index()
         )
 
-    sector_daily.columns = ['date', 'sector', 'sector_return']
+    if isinstance(sector_daily, pd.Series):
+        sector_daily = sector_daily.reset_index(name='sector_return')
+    elif 'sector_return' not in sector_daily.columns:
+        val_col = sector_daily.columns[-1]
+        sector_daily = sector_daily.rename(columns={val_col: 'sector_return'})
+    keep_cols = [c for c in ['date', 'sector', 'sector_return'] if c in sector_daily.columns]
+    if len(keep_cols) == 3:
+        sector_daily = sector_daily[keep_cols]
+    if 'sector' not in sector_daily.columns and 'sector_used' in sector_daily.columns:
+        sector_daily = sector_daily.rename(columns={'sector_used': 'sector'})
     return sector_daily.sort_values(['sector', 'date']).reset_index(drop=True)
 
 
@@ -168,8 +177,11 @@ def compute_ranking_changes(
     df['date'] = pd.to_datetime(df['date'])
 
     # Get start and end snapshots
-    start_df = df[df['date'] == pd.Timestamp(start_date)].copy()
-    end_df = df[df['date'] == pd.Timestamp(end_date)].copy()
+    avail_dates = sorted(df['date'].dropna().unique())
+    s_ts = min(avail_dates, key=lambda d: abs(pd.Timestamp(d) - pd.Timestamp(start_date)))
+    e_ts = min(avail_dates, key=lambda d: abs(pd.Timestamp(d) - pd.Timestamp(end_date)))
+    start_df = df[df['date'] == s_ts].copy()
+    end_df = df[df['date'] == e_ts].copy()
 
     if start_df.empty or end_df.empty:
         raise ValueError(f"No data for start_date={start_date} or end_date={end_date}")
@@ -197,12 +209,14 @@ def compute_ranking_changes(
 
     # Newcomers (in end top N but not in start top N)
     newcomers = merged[merged['rank_start'].isna()].copy()
-    newcomers = newcomers[['stock_code', 'company_name_end', 'sector_used_end', market_cap_col + '_end', 'rank_end']]
+    cname_end = 'company_name_end' if 'company_name_end' in newcomers.columns else 'company_name'
+    newcomers = newcomers[['stock_code', cname_end, 'sector_used_end', market_cap_col + '_end', 'rank_end']]
     newcomers.columns = ['stock_code', 'company_name', 'sector', 'market_cap_100mn', 'rank']
 
     # Dropouts (in start top N but not in end top N)
     dropouts = merged[merged['rank_end'].isna()].copy()
-    dropouts = dropouts[['stock_code', 'company_name_start', 'sector_used_start', market_cap_col + '_start', 'rank_start']]
+    cname_start = 'company_name_start' if 'company_name_start' in dropouts.columns else 'company_name'
+    dropouts = dropouts[['stock_code', cname_start, 'sector_used_start', market_cap_col + '_start', 'rank_start']]
     dropouts.columns = ['stock_code', 'company_name', 'sector', 'market_cap_100mn', 'rank']
 
     # Sector breakdown of rank moves

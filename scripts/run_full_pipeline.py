@@ -27,6 +27,7 @@ from datetime import datetime
 import pickle
 import json
 
+from src.compute.volume_price import volume_price_cross_correlation
 from src.parse.batch_parser import parse_all_companies, load_snapshots_from_parquet, save_snapshots_to_parquet
 from src.parse.earnings_parser import find_earnings_announcement_dates
 from src.clean.defect_logger import get_logger, close_logger
@@ -168,26 +169,31 @@ class Pipeline:
 
         # 2a: Handle stock splits
         logger.info("Detecting and adjusting for stock splits...")
-        split_adjusted = adjust_prices_for_splits(
-            self.snapshots,
-            price_col='close_price',
-            split_threshold=self.split_threshold
-        )
+        splits = detect_splits(self.snapshots)
+        split_adjusted = adjust_prices_for_splits(self.snapshots, splits)
         self.snapshots['close_price'] = split_adjusted['close_price_adj']
-        self.snapshots['volume'] = split_adjusted['volume_adj']
+        # Volume is not returned as *_adj by adjust_prices_for_splits; adjust if 'volume' exists
+        if 'volume' in self.snapshots.columns and not splits.empty:
+            vol_adj = self.snapshots['volume'].astype(float).copy()
+            for _, sp in splits.iterrows():
+                m = (self.snapshots['stock_code'] == sp['stock_code']) & (self.snapshots['date'] < sp['date'])
+                r = float(sp.get('split_ratio', 1.0) or 1.0)
+                if r != 0:
+                    vol_adj.loc[m] = vol_adj.loc[m] * r
+            self.snapshots['volume'] = vol_adj
 
         # 2b: Track delisted companies
         logger.info("Tracking delisted companies...")
         self.snapshots, self.delisted_info = track_delisted_companies(
             self.snapshots,
-            gap_threshold_days=self.config['cleaning'].get('delist_gap_days', 30)
+            gap_threshold_days=self.config.get('cleaning', {}).get('delist_gap_days', 30)
         )
 
         # 2c: Track sector changes
         logger.info("Tracking sector changes...")
         self.snapshots, self.sector_changes_log = track_sector_changes(
             self.snapshots,
-            method=self.config['cleaning'].get('sector_method', 'sector_on_date')
+            method=self.config.get('cleaning', {}).get('sector_method', 'sector_on_date')
         )
 
         self.save_checkpoint("cleaned_snapshots", self.snapshots)
@@ -308,10 +314,18 @@ class Pipeline:
         logger.info("Running Question 2: Sector return gap...")
 
         # Dispersion over time
+        if getattr(self, 'sector_returns', None) is None:
+            self.stage3_returns(force=False)
+        if getattr(self, 'sector_returns', None) is None:
+            self.sector_returns = compute_sector_returns(self.daily_returns, self.return_config)
         dispersion = compute_sector_dispersion(self.sector_returns, frequency='monthly')
         dispersion.to_csv(self.results_dir / "q2_dispersion_monthly.csv", index=False)
 
         # Cumulative spread
+        if getattr(self, 'sector_cumulative', None) is None:
+            sc = self.sector_returns.sort_values(['sector', 'date']).copy()
+            sc['cumulative_return'] = sc.groupby('sector')['sector_return'].transform(lambda s: (1 + s.fillna(0)).cumprod() - 1)
+            self.sector_cumulative = sc
         spread = compute_cumulative_spread(self.sector_cumulative)
         spread.to_csv(self.results_dir / "q2_cumulative_spread.csv", index=False)
 
@@ -357,23 +371,25 @@ class Pipeline:
             'extreme_corr': extreme_corr
         }
 
+    
+
     def run_question4(self) -> dict:
         """Q4: Volume-price lead-lag."""
         logger.info("Running Question 4: Volume-price lead-lag...")
 
         # Lead-lag analysis
         lead_lag = analyze_volume_price_lead_lag(
-            self.snapshots,
-            max_lag=5,
-            zscore_threshold=self.volume_spike_zscore
+        self.snapshots,
+        max_lag=5,
+        zscore_threshold=self.volume_spike_zscore
         )
         lead_lag.to_csv(self.results_dir / "q4_lead_lag.csv", index=False)
 
         # Post-spike returns
         spike_returns = volume_spike_return_analysis(
-            self.snapshots,
-            zscore_threshold=self.volume_spike_zscore,
-            forward_days=5
+        self.snapshots,
+        zscore_threshold=self.volume_spike_zscore,
+        forward_days=5
         )
         spike_returns.to_csv(self.results_dir / "q4_spike_returns.csv", index=False)
 
@@ -381,7 +397,7 @@ class Pipeline:
         cross_corr = volume_price_cross_correlation(self.snapshots, max_lag=10)
         cross_corr.to_csv(self.results_dir / "q4_cross_correlation.csv", index=False)
 
-        logger.info(f"Q4: {lead_lag['significant'].sum()} companies with significant lead-lag")
+        logger.info(f"Q4: {(lead_lag['p_value'] < 0.05).sum() if 'p_value' in lead_lag.columns else 0} companies with significant lead-lag")
         return {'lead_lag': lead_lag, 'spike_returns': spike_returns, 'cross_corr': cross_corr}
 
     def run_question5(self) -> dict:

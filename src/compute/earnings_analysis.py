@@ -37,6 +37,8 @@ def compute_earnings_reaction(
     Returns:
         DataFrame with CAR (cumulative abnormal returns) per earnings event
     """
+    if earnings_dates is None or (hasattr(earnings_dates, 'empty') and earnings_dates.empty):
+        return pd.DataFrame()
     if config is None:
         config = EarningsConfig()
 
