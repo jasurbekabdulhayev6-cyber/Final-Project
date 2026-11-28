@@ -310,7 +310,11 @@ rec_ret = float(df[df["stock_code"].isin(rec_ids)].groupby("stock_code")["ret"].
 rem_ret = float(df[df["stock_code"].isin(rem_ids)].groupby("stock_code")["ret"].apply(lambda s: (1.0 + s.dropna()).prod() - 1.0).mean() * 100) if rem_ids else 0.0
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 6.8), gridspec_kw={"width_ratios": [1.2, 1.0]})
-ax1.barh(top10_low.index[::-1], top10_low.values[::-1], color="#9467bd")
+clean_y_labels = [
+    "Display Equipment & Components" if str(lbl).lower().startswith("diseupeul") else str(lbl)
+    for lbl in top10_low.index[::-1]
+]
+ax1.barh(clean_y_labels, top10_low.values[::-1], color="#9467bd")
 ax1.legend(
     handles=[Patch(facecolor="#9467bd", label="Purple: PBR < 1 Observation Count")],
     loc="lower right",
