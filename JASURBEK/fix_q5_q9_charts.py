@@ -22,6 +22,8 @@ SECTOR_EN_MAP = {
     "gagu": "Furniture",
     "diseupeulreipaeneol": "Display Panels",
     "diseupeulrejangbimitbupum": "Display Equipment & Components",
+    "diseupeulrejangbimitbupum": "Display Equipment & Components",
+    "diseupeulrejangbimitbupum ".strip(): "Display Equipment & Components",
     "bangsonggwaenteoteinmeonteu": "Broadcasting & Entertainment",
     "chulpan": "Publishing",
     "jongimokjae": "Paper & Forest Products",
@@ -62,6 +64,8 @@ def clean_sector_en(val: str) -> str:
     low = s.lower()
     if low in SECTOR_EN_MAP:
         return SECTOR_EN_MAP[low]
+    if "diseupeulrejang" in low or "bimitbupum" in low:
+        return "Display Equipment & Components"
     # Clean underscores / camelcase / title fallback
     s_clean = s.replace("_", " ").strip()
     if s_clean.lower() in SECTOR_EN_MAP:
@@ -321,6 +325,7 @@ comp_vals = [pos_roe_20d, neg_roe_20d, rec_ret, rem_ret]
 comp_cols = ["#2ca02c", "#d62728", "#1f77b4", "#7f7f7f"]
 bars9 = ax2.bar(comp_labels, comp_vals, color=comp_cols, width=0.55)
 ax2.axhline(0, color="black", linewidth=0.9)
+ax2.set_ylim(min(comp_vals) * 1.25 - 2, max(comp_vals) * 1.18 + 3)
 for b, v in zip(bars9, comp_vals):
     va = "bottom" if v >= 0 else "top"
     off = 1.2 if v >= 0 else -1.8
