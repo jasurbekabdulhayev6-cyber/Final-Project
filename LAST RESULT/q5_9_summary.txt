@@ -1,0 +1,9 @@
+EXECUTIVE SUMMARY — QUESTIONS 5 TO 9 (ENGLISH)
+
+- Data source: Existing dataset (data/panel_q5_q9_sample.csv)
+- Sample size: 2880 rows, 9 columns
+- Question 5 (Market Capitalization): Average market cap is $109.12B, with top-ranked stocks driving overall valuation concentration.
+- Question 6 (Sector Dispersion): "Healthcare" exhibits the highest daily return volatility (standard deviation).
+- Question 7 (Correlations): Linear relationships across price, daily return, market cap, volume, ROE, and P/E are captured in the correlation matrix.
+- Question 8 (Volume Spikes): The 95th percentile volume threshold (0) isolates high-activity surge events.
+- Question 9 (Return Distribution): Mean daily return is -0.000299, with tail events reflecting market shocks and recovery dynamics.
