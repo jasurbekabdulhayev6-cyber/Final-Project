@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import matplotlib.font_manager as fm
+from matplotlib.patches import Patch
 
 src_path = Path("JASURBEK/backup_snapshots.parquet")
 if not src_path.exists():
@@ -11,19 +11,11 @@ if not src_path.exists():
 out_dir = Path("JASURBEK")
 out_dir.mkdir(parents=True, exist_ok=True)
 
-# Detect a Korean-capable font if installed; otherwise fall back safely
-korean_candidates = [
-    "NanumGothic", "Malgun Gothic", "AppleGothic", "Noto Sans CJK KR", "Noto Sans KR", "UnDotum"
-]
-available_fonts = {f.name for f in fm.fontManager.ttflist}
-ko_font = next((name for name in korean_candidates if name in available_fonts), None)
-if ko_font:
-    plt.rcParams["font.family"] = ko_font
 plt.rcParams["axes.unicode_minus"] = False
 
 df = pd.read_parquet(src_path)
 
-# Clean stock_code
+# 1. Clean stock_code (6-digit code)
 df["stock_code"] = (
     df["stock_code"]
     .astype(str)
@@ -31,7 +23,7 @@ df["stock_code"] = (
     .fillna(df["stock_code"].astype(str).str.strip())
 )
 
-# Clean sector labels & remove "~..." suffixes / malformed strings
+# 2. Clean sector names & remove report suffixes / corrupted strings
 raw_sector = df["sector"].astype(str)
 sec = (
     raw_sector
@@ -49,55 +41,55 @@ bad_mask = (
 )
 df["sector"] = np.where(bad_mask, "Invalid_Sector", sec)
 
-# English & Korean mapping for sector names
-SECTOR_MAP_EN_KO = {
-    "Jeongijangbi": ("Electrical Equipment", "전기장비"),
-    "Bicheolgeumsok": ("Non-ferrous Metals", "비철금속"),
-    "Ujuhanggonggwagukbang": ("Aerospace & Defense", "우주항공과국방"),
-    "Saengmulgonghak": ("Biotechnology", "생물공학"),
-    "Bokhapyutilriti": ("Multi-Utilities", "복합유틸리티"),
-    "Inteonetgwakatalrogeusomae": ("Internet & Catalog Retail", "인터넷과카탈로그소매"),
-    "Bandochewabandochejangbi": ("Semiconductors & Semiconductor Equipment", "반도체와반도체장비"),
-    "Yeonghwatekeu": ("Film & Media Technology", "영화테크"),
-    "Joseon": ("Shipbuilding", "조선"),
-    "Jeongijepum": ("Electrical Products", "전기제품"),
-    "Geonganggwanrigisul": ("Healthcare Technology", "건강관리기술"),
-    "Jeyak": ("Pharmaceuticals", "제약"),
-    "Hwanhak": ("Chemicals", "화학"),
-    "Geumsok": ("Metals", "금속"),
-    "Gigye": ("Machinery", "기계"),
-    "Jadongcha": ("Automobiles", "자동차"),
-    "Jadongchabupum": ("Auto Parts", "자동차부품"),
-    "Geonseol": ("Construction", "건설"),
-    "Eunhaeng": ("Banks", "은행"),
-    "Jeungkwon": ("Securities", "증권"),
-    "Boheom": ("Insurance", "보험"),
-    "Tongsin": ("Telecommunications", "통신"),
-    "Sikeuritiseo": ("Security Services", "시큐리티서"),
-    "Eumsikryo": ("Food & Beverages", "음식료"),
-    "Uiryu": ("Apparel & Textiles", "의류"),
-    "Jongimokjae": ("Paper & Wood", "종이목재"),
-    "Bijeon": ("Vision Technology", "비전"),
-    "Saneopjaepum": ("Industrial Products", "산업재품"),
-    "Saneobjaepum": ("Industrial Products", "산업재품"),
-    "Yutong": ("Distribution & Retail", "유통"),
-    "Unso": ("Transportation", "운송"),
-    "Swot": ("Software", "소프트웨어"),
-    "ITseobiseu": ("IT Services", "IT서비스"),
-    "Midiueo": ("Media", "미디어"),
-    "Enterteineomeonteu": ("Entertainment", "엔터테인먼트"),
-    "Lejeo": ("Leisure", "레저"),
-    "Jeongi": ("Electric Power", "전기"),
-    "Gaseu": ("Gas Utilities", "가스"),
-    "Budongsan": ("Real Estate", "부동산"),
-    "Gita": ("Other", "기타"),
+# 3. Complete 40-sector English dictionary (sorted alphabetically by English name)
+SECTOR_TO_EN = {
+    "Uiryu": "Apparel & Textiles",
+    "Jadongcha": "Automobiles",
+    "Jadongchabupum": "Auto Parts",
+    "Eunhaeng": "Banks",
+    "Saengmulgonghak": "Biotechnology",
+    "Hwanhak": "Chemicals",
+    "Geonseol": "Construction",
+    "Jeongi": "Electric Power",
+    "Jeongijangbi": "Electrical Equipment",
+    "Jeongijepum": "Electrical Products",
+    "Enterteineomeonteu": "Entertainment",
+    "Yeonghwatekeu": "Film & Media Technology",
+    "Eumsikryo": "Food & Beverages",
+    "Gaseu": "Gas Utilities",
+    "Geonganggwanrigisul": "Healthcare Technology",
+    "Saneobjaepum": "Industrial Products",
+    "Saneopjaepum": "Industrial Products",
+    "Boheom": "Insurance",
+    "Inteonetgwakatalrogeusomae": "Internet & Catalog Retail",
+    "ITseobiseu": "IT Services",
+    "Lejeo": "Leisure",
+    "Gigye": "Machinery",
+    "Midiueo": "Media",
+    "Geumsok": "Metals",
+    "Bokhapyutilriti": "Multi-Utilities",
+    "Bicheolgeumsok": "Non-ferrous Metals",
+    "Gita": "Other",
+    "Jongimokjae": "Paper & Wood",
+    "Jeyak": "Pharmaceuticals",
+    "Budongsan": "Real Estate",
+    "Yutong": "Distribution & Retail",
+    "Sikeuritiseo": "Security Services",
+    "Bandochewabandochejangbi": "Semiconductors & Semiconductor Equipment",
+    "Jeungkwon": "Securities",
+    "Joseon": "Shipbuilding",
+    "Swot": "Software",
+    "Tongsin": "Telecommunications",
+    "Unso": "Transportation",
+    "Ujuhanggonggwagukbang": "Aerospace & Defense",
+    "Bijeon": "Vision Technology",
 }
 
-def fmt_sector_label(name: str) -> str:
-    en, ko = SECTOR_MAP_EN_KO.get(name, (name, ""))
-    if ko and ko_font:
-        return f"{en} ({ko})"
-    return en
+def to_english_sector(code_name: str) -> str:
+    if code_name in SECTOR_TO_EN:
+        return SECTOR_TO_EN[code_name]
+    # Fallback: readable title case if an unmapped romanized string exists
+    return code_name.replace("_", " ").strip().title()
 
 df["date_dt"] = pd.to_datetime(df["date"], errors="coerce")
 df = df.dropna(subset=["date_dt", "close_price"]).sort_values(["stock_code", "date_dt"])
@@ -122,14 +114,13 @@ sec_daily = (
 )
 
 # ==========================================================
-# CHART 1: Q2 Dispersion (Color Meaning Included)
+# CHART 1: Q2 Dispersion (Color Meaning Clearly Shown)
 # ==========================================================
 disp_daily = (
     sec_daily.groupby("date_dt", as_index=False)
     .agg(
         dispersion_std=("sec_ret", "std"),
         dispersion_mad=("sec_ret", lambda x: float(np.mean(np.abs(x - np.mean(x))))),
-        max_minus_min_gap=("sec_ret", lambda x: float(np.max(x) - np.min(x))),
     )
     .sort_values("date_dt")
 )
@@ -140,7 +131,7 @@ ax.plot(
     disp_daily["dispersion_std"] * 100,
     color="#1f77b4",
     linewidth=1.5,
-    label="Blue line: Cross-Sector Std Dev (%) — sensitive to outlier sectors",
+    label="Blue: Cross-Sector Std Dev (%) — total dispersion across sectors",
 )
 ax.plot(
     disp_daily["date_dt"],
@@ -148,9 +139,9 @@ ax.plot(
     color="#ff7f0e",
     linewidth=1.5,
     alpha=0.9,
-    label="Orange line: Cross-Sector MAD (%) — robust median-centered spread",
+    label="Orange: Cross-Sector MAD (%) — robust median-based spread",
 )
-ax.set_title("Q2: Daily Cross-Sector Return Dispersion (Color Guide in Legend)")
+ax.set_title("Q2: Daily Cross-Sector Return Dispersion (Blue = Std Dev, Orange = MAD)")
 ax.set_xlabel("Trading Date")
 ax.set_ylabel("Dispersion (%)")
 ax.legend(loc="upper right", frameon=True)
@@ -160,10 +151,10 @@ plt.savefig(out_dir / "q2_dispersion.png", dpi=160)
 plt.close()
 
 # ==========================================================
-# QUESTION 3: Sector Correlation & Extreme Days (English)
+# QUESTION 3: Sector Correlation & Extreme Days (English Only)
 # ==========================================================
 piv_ret = sec_daily.pivot(index="date_dt", columns="sector", values="sec_ret").sort_index()
-q3_sectors = list(piv_ret.columns)
+q3_raw_sectors = list(piv_ret.columns)
 
 corr_matrix = piv_ret.corr()
 upper_vals = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(bool)).stack()
@@ -187,7 +178,7 @@ def regime_corr(idx):
 ext_corr = regime_corr(extreme_idx)
 norm_corr = regime_corr(normal_idx)
 
-top12 = (
+top12_raw = (
     piv_ret.std(axis=0)
     .dropna()
     .sort_values(ascending=False)
@@ -195,20 +186,18 @@ top12 = (
     .index
     .tolist()
 )
-sub_corr = piv_ret[top12].corr()
-labels_en = [fmt_sector_label(s) for s in top12]
+sub_corr = piv_ret[top12_raw].corr()
+labels_en = [to_english_sector(s) for s in top12_raw]
 
-fig, ax = plt.subplots(figsize=(11.5, 9))
+fig, ax = plt.subplots(figsize=(11, 8.8))
 im = ax.imshow(sub_corr.values, aspect="auto", vmin=-1, vmax=1, cmap="coolwarm")
 cbar = fig.colorbar(im, ax=ax)
-cbar.set_label(
-    "Pearson Correlation: Red = Positive (+1), White = Zero (0), Blue = Negative (-1)"
-)
+cbar.set_label("Color Meaning: Red = +1 (Positive), White = 0 (None), Blue = -1 (Negative)")
 ax.set_xticks(range(len(labels_en)))
-ax.set_xticklabels(labels_en, rotation=45, ha="right", fontsize=8.5)
+ax.set_xticklabels(labels_en, rotation=45, ha="right", fontsize=9)
 ax.set_yticks(range(len(labels_en)))
-ax.set_yticklabels(labels_en, fontsize=8.5)
-ax.set_title("Q3: Sector Return Correlation Matrix — Top 12 Active Sectors (Red=+1, Blue=-1)")
+ax.set_yticklabels(labels_en, fontsize=9)
+ax.set_title("Q3: Sector Return Correlation Matrix — Top 12 Sectors (Red=+1, White=0, Blue=-1)")
 plt.tight_layout()
 plt.savefig(out_dir / "q3_correlation.png", dpi=160)
 plt.close()
@@ -233,12 +222,11 @@ nonspike_1d = float(non_spikes["fwd_1d_ret"].mean())
 spike_5d = float(spikes["fwd_5d_ret"].mean())
 nonspike_5d = float(non_spikes["fwd_5d_ret"].mean())
 
-fig, ax = plt.subplots(figsize=(9, 5))
-labels = ["1D Return", "1D Return", "5D Return", "5D Return"]
+fig, ax = plt.subplots(figsize=(9.5, 5.2))
 x_pos = np.arange(4)
 vals = [spike_1d * 100, nonspike_1d * 100, spike_5d * 100, nonspike_5d * 100]
 bar_colors = ["#d62728", "#7f7f7f", "#2ca02c", "#aec7e8"]
-bars = ax.bar(x_pos, vals, color=bar_colors)
+ax.bar(x_pos, vals, color=bar_colors)
 ax.axhline(0, color="black", linewidth=0.9)
 ax.set_xticks(x_pos)
 ax.set_xticklabels([
@@ -251,8 +239,6 @@ ax.set_ylabel("Mean Forward Return (%)")
 ax.set_title("Q4: Forward Returns After Volume Spikes vs Normal Days")
 ax.grid(True, axis="y", alpha=0.3)
 
-# Custom legend explaining exact bar colors
-from matplotlib.patches import Patch
 legend_handles = [
     Patch(facecolor="#d62728", label="Red: 1-Day return after Volume Spike (z >= 2.0)"),
     Patch(facecolor="#7f7f7f", label="Gray: 1-Day return on Normal day (z < 2.0)"),
@@ -264,41 +250,45 @@ plt.tight_layout()
 plt.savefig(out_dir / "q4_volume_spikes.png", dpi=160)
 plt.close()
 
-# Build translation table ONLY for sectors participating in Q3 (English + Korean)
+# Reorder participating Q3 sectors alphabetically by English sector name
+ordered_pairs = sorted(
+    [(to_english_sector(s), s) for s in q3_raw_sectors],
+    key=lambda pair: pair[0].lower()
+)
+
 table_rows = [
-    "| # | Cleaned Sector (Romanized) | English Translation | Korean (`한글`) |",
-    "|---|---|---|---|",
+    "| # | English Sector Name | Cleaned Source Label |",
+    "|---|---|---|",
 ]
-for idx, s in enumerate(q3_sectors, 1):
-    en, ko = SECTOR_MAP_EN_KO.get(s, (s, "N/A"))
-    table_rows.append(f"| {idx} | `{s}` | **{en}** | `{ko}` |")
+for idx, (en_name, raw_s) in enumerate(ordered_pairs, 1):
+    table_rows.append(f"| {idx} | **{en_name}** | `{raw_s}` |")
 
-q3_en_md = f"""# Question 3 (English): Sector Correlation & Extreme Market Days
+q3_md = f"""# Question 3: Sector Correlation & Extreme Market Days (English)
 
-## Summary of Question 3 Findings
-- **Participating Q3 sectors:** `{len(q3_sectors)}`
+## Key Findings
+- **Participating Q3 sectors:** `{len(ordered_pairs)}` (sorted alphabetically by English sector name)
 - **Overall mean / median pairwise Pearson correlation:** `{avg_corr:.4f}` / `{med_corr:.4f}`
 - **Extreme market days (`<= {q10*100:.2f}%` or `>= {q90*100:.2f}%`) mean correlation:** `{ext_corr:.4f}` (`{len(extreme_idx)}` trading days)
 - **Normal trading days mean correlation:** `{norm_corr:.4f}` (`{len(normal_idx)}` trading days)
-- **Takeaway:** Sector co-movement increases markedly on extreme market days (`{ext_corr:.4f}`) compared to normal days (`{norm_corr:.4f}`).
 
-## Color Legend Across All Charts
+## Color Legend for All Charts
 - **`JASURBEK/q2_dispersion.png`:**
-  - **Blue line:** Daily cross-sector return standard deviation (`%`), capturing total dispersion including large sector swings.
-  - **Orange line:** Daily cross-sector mean absolute deviation / MAD (`%`), capturing robust typical spread across sectors.
+  - **Blue line:** Cross-sector return standard deviation (`%`) — captures full dispersion including sharp sector moves.
+  - **Orange line:** Cross-sector mean absolute deviation / MAD (`%`) — captures robust typical spread across sectors.
 - **`JASURBEK/q3_correlation.png` (`coolwarm` heatmap):**
   - **Red (`+1.0`):** Strong positive return correlation between two sectors.
-  - **White (`0.0`):** No linear correlation between two sectors.
-  - **Blue (`-1.0`):** Strong negative (inverse) return correlation between two sectors.
+  - **White (`0.0`):** Zero linear correlation between two sectors.
+  - **Blue (`-1.0`):** Strong negative return correlation between two sectors.
 - **`JASURBEK/q4_volume_spikes.png`:**
-  - **Red bar:** Mean 1-day forward return following a volume spike (`20-day rolling z-score >= 2.0`).
+  - **Red bar:** Mean 1-day forward return after a volume spike (`20-day rolling z-score >= 2.0`).
   - **Gray bar:** Mean 1-day forward return on normal volume days (`z < 2.0`).
-  - **Green bar:** Mean 5-day forward return following a volume spike (`z >= 2.0`).
+  - **Green bar:** Mean 5-day forward return after a volume spike (`z >= 2.0`).
   - **Light blue bar:** Mean 5-day forward return on normal volume days (`z < 2.0`).
 
-## Participating Q3 Sectors Translation (English & Korean Only)
+## Participating Q3 Sectors (Sorted Alphabetically in English)
 
 """ + "\n".join(table_rows) + "\n"
 
-(out_dir / "q3_english_and_charts.md").write_text(q3_en_md, encoding="utf-8")
-print(q3_en_md)
+(out_dir / "q3_english_and_charts.md").write_text(q3_md, encoding="utf-8")
+(out_dir / "q3_only.md").write_text(q3_md, encoding="utf-8")
+print(q3_md)
