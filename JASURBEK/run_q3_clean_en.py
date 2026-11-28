@@ -96,6 +96,7 @@ KRX_TO_EN = {
     "ChangupTuja": "Venture Capital & Private Equity",
     "Changuptuja": "Venture Capital & Private Equity",
     "Jongimokjae": "Paper & Forest Products",
+    "Jongiwamokjae": "Paper & Forest Products",
     "Pojangjae": "Containers & Packaging",
     "Jeyak": "Pharmaceuticals",
     "Budongsan": "Real Estate",
@@ -179,6 +180,7 @@ TOKEN_DICT = [
     ("sinbal", "Footwear"),
     ("hohwapum", "Luxury Goods"),
     ("pojangjae", "Packaging"),
+    ("jongiwamokjae", "Paper & Forest Products"),
     ("budongsan", "Real Estate"),
     ("kadeu", "Consumer Finance"),
     ("keompyuteo", "Computers"),
@@ -298,38 +300,38 @@ top12 = (
 sub_corr = piv_ret[top12].corr()
 
 # ==========================================================
-# 2-Panel Professional Q3 Chart (Full English Labels + Color Guide)
+# Stacked (Tagma-Tag) Q3 Charts: Top = Heatmap, Bottom = Regime Bars
 # ==========================================================
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(16.5, 8.2), gridspec_kw={"width_ratios": [1.55, 1.0]}
+    2, 1, figsize=(12.5, 14.5), gridspec_kw={"height_ratios": [1.55, 1.0]}
 )
 
-# Left panel: Annotated correlation heatmap
+# Top chart: Annotated correlation heatmap
 im = ax1.imshow(sub_corr.values, aspect="auto", vmin=-0.2, vmax=1.0, cmap="RdYlBu_r")
-cbar = fig.colorbar(im, ax=ax1, fraction=0.046, pad=0.04)
-cbar.set_label("Correlation: Red = Strong (+1), Yellow = Low (~0.3), Blue = Inverse (-)", fontsize=9)
+cbar = fig.colorbar(im, ax=ax1, fraction=0.046, pad=0.03)
+cbar.set_label("Color Meaning: Red = Strong (+1), Yellow = Low (~0.3), Blue = Negative (-)", fontsize=9)
 
 ax1.set_xticks(range(len(top12)))
-ax1.set_xticklabels(top12, rotation=40, ha="right", fontsize=8.5)
+ax1.set_xticklabels(top12, rotation=35, ha="right", fontsize=9)
 ax1.set_yticks(range(len(top12)))
-ax1.set_yticklabels(top12, fontsize=8.5)
-ax1.set_title("A. Pairwise Return Correlation (Top 12 Active English Sectors)", fontsize=11, fontweight="bold")
+ax1.set_yticklabels(top12, fontsize=9)
+ax1.set_title("1. Pairwise Return Correlation Heatmap (Top 12 Active English Sectors)", fontsize=11.5, fontweight="bold")
 
 for i in range(len(top12)):
     for j in range(len(top12)):
         val = sub_corr.values[i, j]
         txt_color = "white" if val > 0.65 else "black"
-        ax1.text(j, i, f"{val:.2f}", ha="center", va="center", fontsize=7.5, color=txt_color)
+        ax1.text(j, i, f"{val:.2f}", ha="center", va="center", fontsize=8, color=txt_color)
 
-# Right panel: Normal Days vs Extreme Market Days Correlation Comparison
+# Bottom chart: Normal Days vs Extreme Market Days Correlation Comparison
 regimes = ["Normal Days\n(Middle 80%)", "All Trading Days\n(Full Sample)", "Extreme Days\n(Top/Bottom 10%)"]
 regime_vals = [norm_corr, avg_corr, ext_corr]
 bar_colors = ["#4c78a8", "#72b7b2", "#e45756"]
 
-bars = ax2.bar(regimes, regime_vals, color=bar_colors, width=0.55)
+bars = ax2.bar(regimes, regime_vals, color=bar_colors, width=0.45)
 ax2.set_ylim(0, max(regime_vals) * 1.25)
 ax2.set_ylabel("Mean Pairwise Sector Correlation", fontsize=10)
-ax2.set_title("B. Sector Co-Movement by Market Regime", fontsize=11, fontweight="bold")
+ax2.set_title("2. Sector Co-Movement by Market Regime", fontsize=11.5, fontweight="bold")
 ax2.grid(True, axis="y", alpha=0.3)
 
 for bar, val in zip(bars, regime_vals):
@@ -348,14 +350,14 @@ legend_handles = [
     Patch(facecolor="#72b7b2", label=f"Teal: Overall Sample Corr ({avg_corr:.4f})"),
     Patch(facecolor="#e45756", label=f"Red: Extreme Stress/Rally Days Corr ({ext_corr:.4f})"),
 ]
-ax2.legend(handles=legend_handles, loc="upper left", fontsize=8.5, frameon=True)
+ax2.legend(handles=legend_handles, loc="upper left", fontsize=9, frameon=True)
 
 fig.suptitle(
-    "Question 3: Cross-Sector Return Correlation & Extreme Market Regime Analysis",
-    fontsize=13,
+    "Question 3: Sector Correlation Heatmap & Market Regime Comparison",
+    fontsize=13.5,
     fontweight="bold",
 )
-plt.tight_layout()
+plt.tight_layout(rect=[0, 0, 1, 0.97])
 plt.savefig(out_dir / "q3_correlation.png", dpi=170)
 plt.close()
 

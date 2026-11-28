@@ -72,16 +72,16 @@
 | 56 | **Internet & Catalog Retail** | `Inteonetgwakatalrogeusomae` |
 | 57 | **IT Services** | `Itseobiseu` |
 | 58 | **Jeunggwon** | `Jeunggwon` |
-| 59 | **Jongiwamokjae** | `Jongiwamokjae` |
-| 60 | **Leisure Equipment & Products** | `Rejeoyongjangbiwajepum` |
-| 61 | **Life Insurance** | `Saengmyeongboheom` |
-| 62 | **Life Sciences Tools & Services** | `Saengmyeonggwahakdogumitseobiseu` |
-| 63 | **Machinery** | `Gigye` |
-| 64 | **Multi** | `Bokhapgieop` |
-| 65 | **Multi-Utilities** | `Bokhapyutilriti` |
-| 66 | **Non-ferrous Metals** | `Bicheolgeumsok` |
-| 67 | **Office Electronics** | `Samuyongjeonjajepum` |
-| 68 | **Oil & Gas** | `Seokyuwagaseu` |
+| 59 | **Leisure Equipment & Products** | `Rejeoyongjangbiwajepum` |
+| 60 | **Life Insurance** | `Saengmyeongboheom` |
+| 61 | **Life Sciences Tools & Services** | `Saengmyeonggwahakdogumitseobiseu` |
+| 62 | **Machinery** | `Gigye` |
+| 63 | **Multi** | `Bokhapgieop` |
+| 64 | **Multi-Utilities** | `Bokhapyutilriti` |
+| 65 | **Non-ferrous Metals** | `Bicheolgeumsok` |
+| 66 | **Office Electronics** | `Samuyongjeonjajepum` |
+| 67 | **Oil & Gas** | `Seokyuwagaseu` |
+| 68 | **Paper & Forest Products** | `Jongiwamokjae` |
 | 69 | **Pharmaceuticals** | `Jeyak` |
 | 70 | **Products** | `Geonchukjepum` |
 | 71 | **Property & Casualty Insurance** | `Sonhaeboheom` |
