@@ -1,0 +1,2 @@
+question,type,detail
+Q5-Q9,proxy_return_no_ticker,Computed return via pct_change from Close

@@ -1,0 +1,19 @@
+{
+  "rows": 6,
+  "columns": [
+    "savol",
+    "tur",
+    "tavsif"
+  ],
+  "Q5": {
+  },
+  "Q6": {
+    "status": "insufficient_earnings_event_data"
+  },
+  "Q7": {
+  },
+  "Q8": {
+  },
+  "Q9": {
+  }
+}
