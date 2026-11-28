@@ -1,0 +1,11 @@
+=== Q1 SUMMARY (FULL COMPANY NAMES) ===
+b) Newcomers (9 companies):
+   - 402340 | SK Square | Sector: Semiconductors and Semiconductor Equipment | Start: 50.0 -> End: 4.0 | Gain: 46.0 | MCap End: 1295493.0
+   - 009150 | Samsung Electro-Mechanics | Sector: Electronic Equipment and Instruments | Start: 47.0 -> End: 5.0 | Gain: 42.0 | MCap End: 1045711.0
+   - 009155 | Samsung Electro-Mechanics (Preferred) | Sector: Electronic Equipment and Instruments | Start: 47.0 -> End: 5.0 | Gain: 42.0 | MCap End: 1045711.0
+   - 02826K | Samsung C&T (Preferred) | Sector: Conglomerates | Start: nan -> End: 13.0 | Gain: nan | MCap End: 604885.0
+   - 012450 | Hanwha Aerospace | Sector: Aerospace and Defense | Start: 45.0 -> End: 17.0 | Gain: 28.0 | MCap End: 528524.0
+   - 034020 | Doosan Enerbility | Sector: Machinery | Start: 46.0 -> End: 19.0 | Gain: 27.0 | MCap End: 490669.0
+   - 329180 | HD Hyundai Heavy Industries | Sector: Shipbuilding | Start: 53.0 -> End: 21.0 | Gain: 32.0 | MCap End: 442936.0
+   - 034730 | SK Inc. | Sector: Conglomerates | Start: 35.0 -> End: 25.0 | Gain: 10.0 | MCap End: 395139.0
+   - 03473K | SK Inc. (Preferred) | Sector: Conglomerates | Start: nan -> End: 25.0 | Gain: nan | MCap End: 395139.0
