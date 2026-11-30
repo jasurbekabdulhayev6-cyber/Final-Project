@@ -1,7 +1,7 @@
 # Presentation 1: All Sectors — Korean Stock Market (About 2.5 Years)
 
 ## Archive Overview
-We read `2,402,780` daily stock rows across `4,836` companies and `88` English sectors (`2024-03-27` to `2026-09-02`, `591` trading days), plus `1,553,195` earnings table rows. Each question below gives a clear plain-English explanation, how we measured it and why, stacked charts with clear meanings, a trust note, and a simple summary. (All data defects are documented separately in `JASURBEK/data_defects_log.md`.)
+We read `2,402,780` daily stock rows across `4,836` companies and `88` sectors (`2024-03-27` to `2026-09-02`, `591` trading days), plus `1,553,195` earnings table rows. Each question below gives a clear explanation, how we measured it and why, stacked charts with clear meanings, a trust note, and a simple summary. (All data defects are documented separately in `JASURBEK/data_defects_log.md`.)
 
 ---
 
